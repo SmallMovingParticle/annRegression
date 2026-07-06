@@ -9,7 +9,7 @@ import pickle
 model = tf.keras.models.load_model('regression_model.h5')
 
 # Load the encoders and scaler
-with open('label_encoder_gender.pkl', 'rb') as file:
+with open('lable_encoder_gender.pkl', 'rb') as file:
     label_encoder_gender = pickle.load(file)
 
 with open('onehot_geo.pkl', 'rb') as file:
