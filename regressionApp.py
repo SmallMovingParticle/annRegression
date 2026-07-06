@@ -53,6 +53,12 @@ geo_encoded_df = pd.DataFrame(geo_encoded, columns=onehot_encoder_geo.get_featur
 # Combine one-hot encoded columns with input data
 input_data = pd.concat([input_data.reset_index(drop=True), geo_encoded_df], axis=1)
 
+# --- FIX: Reorder columns to match the scaler's training data features ---
+if hasattr(scaler, 'feature_names_in_'):
+    input_data = input_data[scaler.feature_names_in_]
+else:
+    st.error("Scaler does not have feature_names_in_. Ensure your columns match the training format order.")
+
 # Scale the input data
 input_data_scaled = scaler.transform(input_data)
 
